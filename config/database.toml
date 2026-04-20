@@ -1,0 +1,40 @@
+[server]
+bind_address = "0.0.0.0"
+port = 7000
+max_connections = 1024
+
+[storage]
+data_dir = "./var/data"
+background_flushers = 2
+background_compactors = 2
+
+[wal]
+directory = "./var/wal"
+segment_size_bytes = 134217728
+sync_policy = "fsync"
+
+[memtable]
+max_entries = 100000
+max_bytes = 67108864
+immutable_limit = 4
+
+[sstable]
+directory = "./var/sstable"
+block_size_bytes = 16384
+target_file_size_bytes = 268435456
+compression = "zstd"
+
+[query]
+max_concurrent_queries = 256
+query_timeout_ms = 5000
+
+[replication]
+node_id = "node-1"
+listen_address = "0.0.0.0:7100"
+peer_addresses = []
+mode = "single"
+
+[observability]
+service_name = "db-engine"
+level = "info"
+json = true
